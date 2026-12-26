@@ -30,7 +30,7 @@ READ = {
     "text": str,
     "enum": str,
     "boolean": {"False": False, "True": True}.__getitem__,
-    "integer": lambda text: int(text.removesuffix(".0")),  # release 0.3.1 writes some 9s as 9.0
+    "integer": lambda text: int(text.removesuffix(".0")),  # release 0.3.1 wrote some 9s as 9.0
     "number": float,
     "date": date.fromisoformat,
     "timestamp": datetime.fromisoformat,

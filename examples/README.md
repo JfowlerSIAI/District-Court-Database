@@ -34,13 +34,13 @@ gives: flags are `True` or `False`, dates are dates, and ids stay text.
 
 - **Codes** stay codes. `labels("casetype")` gives their meanings from the dictionary:
   `{1: "habeas corpus-US", ...}`.
-- **Whole numbers** that release 0.3.1 writes as `9.0`
-  ([#4](https://github.com/financeprofessormckee/District-Court-Database/issues/4)) are read as `9`,
-  so they match their labels.
+- **Whole numbers** are read as `9`, so they match their labels. Release 0.3.1 wrote some of them as
+  `9.0` ([#4](https://github.com/financeprofessormckee/District-Court-Database/issues/4)). The loader
+  reads that spelling too.
 - **Missing** means an empty field, which is read as `None`. Nothing else is missing: `none`,
   `neither`, `False` and 0 are real values (codebook p. 4).
 - **`cm_statdist` 61** is labeled California but means Colorado, here and in Carp–Manning's own rows
-  ([explanation](../README.md#district-code-61-in-release-031)).
+  ([explanation](../README.md#district-code-61)).
 
 ## Stack it with Carp–Manning
 
@@ -80,9 +80,10 @@ Two differences remain between the stacked rows:
   (codebook p. 9).
 - **Blanks.** Only the extension's rows have any, and the script counts them. `judge` has the most,
   because Carp–Manning numbered only the district judges it coded. Newer judges, magistrate judges
-  and authors who were not identified have no number. In release 0.3.1, `appres` is also blank on 118
-  of these opinions although the appointing president is known
-  ([#3](https://github.com/financeprofessormckee/District-Court-Database/issues/3)).
+  and authors who were not identified have no number. Release 0.3.1 also
+  left `appres` blank on 118 of these opinions although the appointing president was known
+  ([#3](https://github.com/financeprofessormckee/District-Court-Database/issues/3)). Release 0.3.2
+  fills them.
 
 ## Add FJC data on the judges
 

@@ -12,7 +12,7 @@ extracts facts from each opinion: the parties, the outcome, which party prevaile
 type. Direction is then computed from those facts with the codebook's own rules, not asked of
 the model directly.
 
-Current release: **0.3.1** (see [CHANGELOG.md](CHANGELOG.md)).
+Current release: **0.3.2** (see [CHANGELOG.md](CHANGELOG.md)).
 
 ## Paper
 
@@ -57,7 +57,7 @@ The [codebook](docs/district_court_extension_codebook.pdf) defines every variabl
 and missing-value rule. Read it before analysis, especially the sections on codability and on
 judge matching.
 
-### District code 61 in release 0.3.1
+### District code 61
 
 Group by numeric `cm_statdist`. For this extension, read 61 as **District of Colorado**.
 The Stata file, dictionary and codebook (p. 31) retain the original Carp–Manning Stata
@@ -163,8 +163,8 @@ Git attributes enforce LF on fresh checkouts. If an older checkout has CRLF file
 verify a fresh checkout before editing the data.
 
 The manifest's `artifact_sha256` entries under `data/final/` refer to the files in
-`data/`. The CSV hashes in `source_csv_sha256` and `input_sha256` describe the
-original CRLF build input and remain unchanged.
+`data/`. The CSV hash in `source_csv_sha256` and `input_sha256` is for the
+0.3.1 CSV that this release was built from, in the build folder's CRLF copy.
 
 ## How the coding was done
 
