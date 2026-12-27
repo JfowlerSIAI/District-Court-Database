@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opinion explorer · U.S. District Court Database</title>
+<link rel="stylesheet" href="style.css">
+<main>
+<header>U.S. District Court Database <span>Release 0.3.2</span></header>
+<h1>Opinion explorer</h1>
+<p>Federal Supplement · 2013–2019 · Coverage ends September 9, 2019</p>
+<section id="start">
+<h2>Open the release</h2>
+<p>Choose both files from <strong>data/</strong> together or one at a time. They stay in this browser.</p>
+<ul><li id="csv">district_ai_codes_2013_2019.csv</li>
+<li id="dict">district_ai_codes_2013_2019_dictionary.json</li></ul>
+<input type="file" multiple id="files" aria-label="Choose release files" accept=".csv,.json">
+<button id="load" hidden>Load from ../data/</button>
+<p>About 40 MB. Use a current browser with Web Crypto.</p>
+</section>
+<div role="status" id="status"></div>
+<button hidden id="cancel">Cancel loading</button>
+<noscript>Enable JavaScript to read the release.</noscript>
+<section hidden id="app">
+<div id="filters"></div>
+<p>Includes non-district and uncodable records. A case type alone does not establish codability. Judge names include unresolved review candidates. Check match status before interpreting identity.</p>
+<div class="bar"><strong id="count" role="status"></strong><button id="reset">Reset filters</button><button id="save">Download CSV</button></div>
+<p id="range"></p>
+<div id="results"></div>
+<div class="bar"><button id="prev">Previous</button><button id="next">Next</button></div>
+</section>
+<footer>Read the release README for citation guidance and the codebook for missing values and judge matching. Data © release authors · CC BY 4.0</footer>
+</main>
+<script src="reader.js"></script>
+<script src="app.js"></script>
+</html>
