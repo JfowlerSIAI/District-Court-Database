@@ -8,7 +8,7 @@ const make = (tag,text) => {
 const limit = 20
 let worker, dictionary, offset, request = 0
 let chosen = [], controls = []
-const titles = ['Decision year','Docket court','Judge or review candidate','Issue area','Case type']
+const titles = ['Decision year','Docket court','Judge or review candidate','Issue area','Case type','Judge match status']
 
 function stop(message) {
   worker?.terminate()
@@ -58,6 +58,10 @@ function meaning(field,value) {
 }
 function query(start = 0) {
   offset = start
+  const judge = el('judge_name')
+  const choice = judge.selectedOptions[0]
+  el('selection').textContent = judge.value && judge.selectedIndex
+    ? choice.parentElement.label + ' · ' + choice.textContent : ''
   // The old page controls refer to the previous filter until the reply arrives.
   el('prev').disabled = el('next').disabled = el('save').disabled = true
   worker.postMessage({id:++request,offset,limit,filters:controls.map(s => s.selectedIndex ? s.value : null)})

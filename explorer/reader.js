@@ -8,7 +8,7 @@ function reader() {
   const decoder = new TextDecoder('utf-8', {fatal:true})
   let bytes, header, columns, matches
   const rows = []
-  const fields = ['year','court_id','judge_name','ai_category','casetype']
+  const fields = ['year','court_id','judge_name','ai_category','casetype','judge_match_status']
 
   // Codebook §4. A review row can carry the very same name and person ID
   // as an accepted match. Keep the status group in the filter key.
